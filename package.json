@@ -1,0 +1,17 @@
+{
+  "name": "pixel-craft-course",
+  "private": true,
+  "type": "module",
+  "description": "Pixel Craft — a free, hands-on pixel art course (VitePress) with in-browser practice canvases",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "verify:videos": "node scripts/verify-videos.mjs",
+    "verify:lessons": "node scripts/verify-lessons.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.13"
+  }
+}

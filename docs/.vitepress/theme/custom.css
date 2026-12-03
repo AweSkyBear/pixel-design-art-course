@@ -1,0 +1,75 @@
+:root {
+  --pc-font-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --vp-c-brand-1: #c9305a;
+  --vp-c-brand-2: #e2406a;
+  --vp-c-brand-3: #f0708f;
+  --vp-c-brand-soft: rgba(226, 64, 106, 0.12);
+  --pc-accent: #2a8f8a;
+  --pc-highlight: #ffb000;
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #e2406a 15%, #ffb000);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #e2406a 50%, #2a8f8a 50%);
+  --vp-home-hero-image-filter: blur(64px);
+}
+.dark {
+  --vp-c-brand-1: #ff8fab;
+  --vp-c-brand-2: #f0708f;
+  --vp-c-brand-3: #e2406a;
+  --vp-c-brand-soft: rgba(255, 143, 171, 0.14);
+  --pc-accent: #3fb8b0;
+}
+
+/* Pixel display font for headings and the hero */
+.VPHero .name,
+.VPHero .text,
+.vp-doc h1,
+.VPNavBarTitle .title {
+  font-family: var(--pc-font-pixel);
+  letter-spacing: 0.01em;
+}
+.vp-doc h1 {
+  font-weight: 700;
+}
+.VPHero .image-src {
+  image-rendering: pixelated;
+}
+
+/* Transparent-pixel checkerboard used by the pixel components */
+.checker {
+  background-color: #f4f4f6;
+  background-image: linear-gradient(45deg, #e3e3e8 25%, transparent 25%),
+    linear-gradient(-45deg, #e3e3e8 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e3e3e8 75%),
+    linear-gradient(-45deg, transparent 75%, #e3e3e8 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+.dark .checker {
+  background-color: #2a2a31;
+  background-image: linear-gradient(45deg, #33333b 25%, transparent 25%),
+    linear-gradient(-45deg, #33333b 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #33333b 75%),
+    linear-gradient(-45deg, transparent 75%, #33333b 75%);
+}
+
+/* Side-by-side figures: <div class="pixel-row"> <PixelArt …/> <PixelArt …/> </div> */
+.pixel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+  margin: 16px 0;
+}
+.pixel-row .pa {
+  margin: 0;
+}
+
+/* Key takeaways list */
+.vp-doc h2#key-takeaways + ul li::marker {
+  content: '■  ';
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc table {
+  font-size: 14px;
+}
