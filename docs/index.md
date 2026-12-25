@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: Pixel Craft
-  text: Pixel art, from first pixel to finished game assets
-  tagline: A free, hands-on course. Learn lines, color, shading, sprites, animation, tiles, effects and scenes, and practice every lesson right in your browser.
+  text: Pixel art, from first pixel to living worlds
+  tagline: A free, hands-on course. Learn lines, color, shading, sprites and animation, then paint whole sceneries that move. Practice every lesson right in your browser.
   image:
     src: /favicon.svg
     alt: Pixel Craft
@@ -38,9 +38,24 @@ features:
   - icon: 🗺️
     title: Worlds & shipping
     details: Tilesets and autotiling, parallax backgrounds, VFX, pixel fonts and UI, isometric scenes, sprite sheets and game-engine import.
+  - icon: 🌄
+    title: Grand sceneries ★
+    details: Mountains, forests, waterfalls, skies, neon cities and cozy interiors, painted in layers with light, depth and reflections.
+  - icon: 🌧️
+    title: Living worlds ★
+    details: Ambient loops, palette cycling, storms, snowfall and a full day-night cycle in one seamless scene.
+  - icon: 🐉
+    title: Creatures & cinematic effects ★
+    details: Flowing capes, combo attacks, galloping and flying creatures, bosses, spells, lightning and giant explosions.
 ---
 
 <div class="vp-doc" style="max-width: 1152px; margin: 48px auto 0; padding: 0 24px;">
+
+## What you will be able to make
+
+<PixelScene scene="sky-observatory" caption="Painted and animated with the techniques from this course. It is the reference for the final project. Try the Sunrise palette, or open the layers." />
+
+More scenes to play with: [Gallery](/gallery).
 
 ## How every lesson works
 
@@ -52,7 +67,8 @@ features:
 | 🎬 **Curated videos** | Hand-picked explainers from well-known pixel artists, embedded right in the lesson. |
 | ✅ **Quizzes** | Quick checks with explanations after each lesson. |
 | 🖌 **Practice canvases** | Every lab has a built-in pixel editor with the right size and palette, autosave, onion skin and PNG / sprite-sheet export. No install needed. |
-| 🏁 **Capstone** | Design and finish *Tiny Quest*, a cohesive mini game asset pack for your portfolio. |
+| 🌄 **Live scenes** | In Part 2, complete animated scenes you can take apart: layers, palettes, speed, value check. |
+| 🏁 **Capstones** | Design and finish *Tiny Quest*, a cohesive mini game asset pack, then a *Living Diorama* as the centerpiece of your portfolio. |
 
 ## Course map
 

@@ -37,8 +37,12 @@ By the end of the course you will be able to:
 - **Build worlds**: seamless tiles, autotiling, parallax backgrounds, effects, UI and whole scenes.
 - **Ship it**: export sprite sheets that look crisp in Godot, Unity or a web page.
 
-Everything comes together in the capstone, **Tiny Quest**: a small, cohesive game asset pack that
+Part 1 comes together in the capstone, **Tiny Quest**: a small, cohesive game asset pack that
 you design and finish yourself.
+
+**Part 2** (modules 15–19, marked ★) then goes further: whole landscapes and cities, weather and
+day-night cycles, creatures, bosses, spells and explosions, and a **Living Diorama** as the final
+project. Have a look at the [Gallery](/gallery) to see where you are heading.
 
 ## How every lesson works
 
@@ -114,14 +118,16 @@ the closed-eye frame for only two: that is what makes it read as a quick blink.
 <CourseProgress compact />
 
 The order is deliberate: **canvas → line → color → light → polish → sprites → texture → motion →
-characters in motion → worlds → effects & UI → scenes → shipping → capstone.** Each module builds
+characters in motion → worlds → effects & UI → scenes → shipping → capstone → sceneries → living worlds → advanced animation →
+cinematic effects → final project.** Each module builds
 on the earlier ones, so the first six are best done in order. After that, every module overview
 lists its prerequisites, so you can jump to what your project needs: animation, tiles or UI.
 
 ## Suggested schedule
 
-The whole course takes roughly **45–55 hours**: about 3–4 hours per module including the lab, and
-around 8–10 hours for the capstone.
+Part 1 takes roughly **45–55 hours**: about 3–4 hours per module including the lab, and
+around 8–10 hours for the capstone. Part 2 adds about **40–50 hours**: 5–6 hours per module, and
+15–25 for the final project.
 
 | Pace | Plan |
 | --- | --- |

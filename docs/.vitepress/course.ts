@@ -13,6 +13,7 @@ export interface Module {
   title: string
   base: string // url base, e.g. '/modules/01-pixels-canvas/'
   summary: string
+  advanced?: boolean // Part 2: shown under its own sidebar heading
   lab?: boolean // module ends with a hands-on lab (lab.md with a <PixelEditor>)
   lessons: Lesson[]
 }
@@ -236,6 +237,85 @@ export const modules: Module[] = [
       { slug: '01-art-direction', title: 'Brief, art direction & style guide', minutes: 25 },
       { slug: '02-build', title: 'Build guide (milestones)', minutes: 30 },
       { slug: '03-polish-ship', title: 'Polish, present & ship', minutes: 20 },
+    ],
+  },
+  {
+    id: '15',
+    title: 'Grand Sceneries',
+    base: '/modules/15-sceneries/',
+    summary: 'Plan and paint whole landscapes: skies, mountains, forests, water, cities and glowing interiors.',
+    advanced: true,
+    lab: true,
+    lessons: [
+      { slug: 'index', title: 'Module overview', minutes: 4 },
+      { slug: '01-planning-scenes', title: 'Planning a big scene', minutes: 22 },
+      { slug: '02-skies-clouds', title: 'Skies, clouds & celestial light', minutes: 22 },
+      { slug: '03-mountains-forests', title: 'Mountains, cliffs & forests', minutes: 24 },
+      { slug: '04-water-reflections', title: 'Water, reflections & waterfalls', minutes: 24 },
+      { slug: '05-cities-interiors', title: 'Night cities & glowing interiors', minutes: 24 },
+      { slug: 'lab', title: 'Lab: a 128×72 landscape', minutes: 180 },
+    ],
+  },
+  {
+    id: '16',
+    title: 'Living Worlds',
+    base: '/modules/16-living-worlds/',
+    summary: 'Make a still scene breathe: ambient loops, palette cycling, weather and a full day-night cycle.',
+    advanced: true,
+    lab: true,
+    lessons: [
+      { slug: 'index', title: 'Module overview', minutes: 4 },
+      { slug: '01-ambient-loops', title: 'Ambient loops & layered timing', minutes: 22 },
+      { slug: '02-palette-cycling', title: 'Palette cycling', minutes: 22 },
+      { slug: '03-weather', title: 'Rain, snow, fog & storms', minutes: 24 },
+      { slug: '04-day-night', title: 'Day, night & light that moves', minutes: 22 },
+      { slug: 'lab', title: 'Lab: bring a scene to life', minutes: 150 },
+    ],
+  },
+  {
+    id: '17',
+    title: 'Advanced Character Animation',
+    base: '/modules/17-advanced-animation/',
+    summary: 'Capes and hair, combo attacks, creatures with wings and four legs, bosses and transformations.',
+    advanced: true,
+    lab: true,
+    lessons: [
+      { slug: 'index', title: 'Module overview', minutes: 4 },
+      { slug: '01-secondary-motion', title: 'Capes, hair & tails', minutes: 24 },
+      { slug: '02-combo-attacks', title: 'Combo attacks that chain', minutes: 24 },
+      { slug: '03-creatures', title: 'Four legs, wings & tentacles', minutes: 26 },
+      { slug: '04-bosses', title: 'Bosses: big sprites in moving parts', minutes: 26 },
+      { slug: '05-hurt-death-transform', title: 'Hurt, death & transformations', minutes: 22 },
+      { slug: 'lab', title: 'Lab: a three-hit combo', minutes: 180 },
+    ],
+  },
+  {
+    id: '18',
+    title: 'Cinematic Effects',
+    base: '/modules/18-cinematic-vfx/',
+    summary: 'Spells, lightning, giant explosions, hit-stop, screen shake and scene transitions.',
+    advanced: true,
+    lab: true,
+    lessons: [
+      { slug: 'index', title: 'Module overview', minutes: 4 },
+      { slug: '01-spell-anatomy', title: 'Anatomy of a spell', minutes: 22 },
+      { slug: '02-lightning-beams', title: 'Lightning, beams & energy', minutes: 22 },
+      { slug: '03-big-explosions', title: 'Explosions, debris & shockwaves', minutes: 24 },
+      { slug: '04-screen-effects', title: 'Hit-stop, shake, flashes & transitions', minutes: 24 },
+      { slug: 'lab', title: 'Lab: a summoning spell', minutes: 150 },
+    ],
+  },
+  {
+    id: '19',
+    title: 'Final Project: Living Diorama',
+    base: '/modules/19-diorama/',
+    summary: 'Compose, animate and present one complete living scene: the centerpiece of your portfolio.',
+    advanced: true,
+    lessons: [
+      { slug: 'index', title: 'Project overview', minutes: 6 },
+      { slug: '01-concept', title: 'Concept, composition & palette', minutes: 30 },
+      { slug: '02-build', title: 'Build guide (milestones)', minutes: 35 },
+      { slug: '03-finish', title: 'Loop, polish & present', minutes: 25 },
     ],
   },
 ]

@@ -39,7 +39,8 @@ brief with a pre-configured `<PixelEditor>`, reference solution, checklist and s
 ## 4. Curriculum (progression)
 
 **canvas → line → color → light → polish → sprites → texture → motion → characters in motion →
-worlds → effects & UI → scenes → shipping → capstone.** See `docs/.vitepress/course.ts`.
+worlds → effects & UI → scenes → shipping → capstone**, then Part 2 (★ advanced): **sceneries → living worlds → advanced
+animation → cinematic effects → living diorama.** See `docs/.vitepress/course.ts`.
 
 | # | Module | Lab |
 | --- | --- | --- |
@@ -58,15 +59,22 @@ worlds → effects & UI → scenes → shipping → capstone.** See `docs/.vitep
 | 12 | Perspective & Scenes | isometric room |
 | 13 | Workflow, Export & Engines | ship a sprite sheet |
 | 14 | Capstone: Tiny Quest | cohesive mini asset pack |
+| 15 | ★ Grand Sceneries: skies, mountains, forests, water, cities, interiors | a 128×72 landscape |
+| 16 | ★ Living Worlds: ambient loops, palette cycling, weather, day-night | bring a scene to life |
+| 17 | ★ Advanced Character Animation: capes, combos, creatures, bosses | a three-hit combo |
+| 18 | ★ Cinematic Effects: spells, lightning, explosions, screen effects | a summoning spell |
+| 19 | ★ Final Project: **Living Diorama** | portfolio centerpiece |
 
 Plus **Reference**: decision guides, cheat sheets, course palettes, glossary, resources; and a
-**Sketchbook** page with free canvases. Estimated effort: ~45–55 hours.
+**Sketchbook** page with free canvases, and a **Gallery** of all animated scenes. Estimated effort:
+~45–55 hours for Part 1, ~40–50 for Part 2.
 
 ## 5. Tools
 
 | Concern | Choice | Reason |
 | --- | --- | --- |
 | Course site | **VitePress 1.6** | Markdown + Vue components, static → free hosting |
+| Animated scenes | Built-in `<PixelScene>` + TypeScript scene files | One source renders in the browser and to PNG for review; see `docs/.vitepress/scenes/SPEC.md` |
 | Practice | Built-in `<PixelEditor>` | Zero install, works on any device, autosaves |
 | Desktop editors | **LibreSprite**, **Pixelorama**, **Piskel** (free); **Aseprite** (paid, industry standard) | Lessons give steps for these |
 | Engines (module 13) | Godot 4, Unity, plain HTML canvas | Free, common |

@@ -8,6 +8,8 @@ that covers it in depth.
 **AA (anti-aliasing)**: Placing in-between colors in the corners of jagged edges so lines and curves
 look smoother. In pixel art it is done by hand, sparingly. → [Manual anti-aliasing](/modules/05-aa-dithering/01-anti-aliasing)
 
+**Ambient loop**: A small endless motion, such as grass or smoke, that makes a scene feel alive. → [Ambient loops](/modules/16-living-worlds/01-ambient-loops)
+
 **Anticipation**: A small movement in the opposite direction before the main action (crouching
 before a jump, winding up before a swing). → [Animation principles](/modules/08-animation/02-principles)
 
@@ -32,6 +34,8 @@ the common version), so terrain of any shape can be drawn seamlessly. → [Autot
 
 ## C
 
+**Cancel point**: The frame in an attack where the next attack may start, so moves chain smoothly. → [Combo attacks](/modules/17-advanced-animation/02-combo-attacks)
+
 **Canvas**: The image you draw on, measured in pixels (16×16, 320×180…). → [Canvas size](/modules/01-pixels-canvas/02-canvas-resolution)
 
 **Cast shadow**: The shadow an object throws onto other surfaces, away from the light.
@@ -50,6 +54,8 @@ intentional; scattered single pixels look like noise. → [Clusters & noise](/mo
 → [Value first](/modules/03-color/02-value-first)
 
 ## D
+
+**Diorama**: A small, complete scene that tells one story in one picture. → [Final project](/modules/19-diorama/)
 
 **Dissipation**: How an effect (smoke, explosion, magic) breaks up and fades out over its last
 frames. → [VFX basics](/modules/11-effects-ui/01-vfx-basics)
@@ -70,6 +76,8 @@ constant rate, shown by spacing frames closer at the ends. → [Animation princi
 
 ## F
 
+**Follow-through**: Parts such as hair or a cape that keep moving after the body has stopped. → [Capes, hair & tails](/modules/17-advanced-animation/01-secondary-motion)
+
 **Form shadow**: The shadow on the object itself, on the side turned away from the light.
 → [Light & form](/modules/04-shading/01-light-and-form)
 
@@ -78,7 +86,13 @@ constant rate, shown by spacing frames closer at the ends. → [Animation princi
 **Frame rate (fps)**: How many frames are shown per second. Sprite animation commonly runs at 8–12 fps.
 → [Frames & timing](/modules/08-animation/01-frames-timing)
 
+## G
+
+**God rays**: Visible beams of light through clouds, trees or windows. → [Skies & light](/modules/15-sceneries/02-skies-clouds)
+
 ## H
+
+**Hit-stop**: Freezing the action for a few ticks at the moment of impact so a hit feels heavy. → [Screen effects](/modules/18-cinematic-vfx/04-screen-effects)
 
 **Hold**: Showing one frame for longer than the others to control timing without drawing more
 frames. → [Frames & timing](/modules/08-animation/01-frames-timing)
@@ -93,6 +107,8 @@ toward yellow) instead of only darkening and lightening. → [Color ramps](/modu
 
 ## I
 
+**Impact frame**: A one- or two-tick, very high-contrast drawing at the moment of a hit. → [Screen effects](/modules/18-cinematic-vfx/04-screen-effects)
+
 **In-between (tween)**: A frame drawn between two keyframes to smooth the motion.
 → [Keyframes & onion skinning](/modules/08-animation/04-onion-skin-workflow)
 
@@ -101,6 +117,8 @@ same size. → [Scaling & display](/modules/01-pixels-canvas/03-scaling-display)
 
 **Internal (base) resolution**: The small resolution a game renders at before scaling up to the
 screen, such as 320×180. → [Crisp on every screen](/modules/13-workflow/02-scaling-for-screens)
+
+**Iris transition**: A scene change in which a circle closes over the picture and opens on the next one. → [Screen effects](/modules/18-cinematic-vfx/04-screen-effects)
 
 **Isometric**: A projection where floor lines run at a 2:1 slope, showing two sides and the top of
 objects with no vanishing point. → [Isometric pixel art](/modules/12-scenes/02-isometric)
@@ -127,6 +145,8 @@ assets. → [Light & form](/modules/04-shading/01-light-and-form)
 ratios give clean lines. → [Pixel-perfect lines](/modules/02-lines-shapes/01-pixel-perfect-lines)
 
 ## M
+
+**Master loop**: The length after which every motion in a scene is back at its start. → [Ambient loops](/modules/16-living-worlds/01-ambient-loops)
 
 **Mixels**: Mixed pixel sizes in one image, such as a sprite scaled ×2 next to one at ×1. Usually
 avoided because it breaks the pixel grid. → [Scaling & display](/modules/01-pixels-canvas/03-scaling-display)
@@ -159,9 +179,13 @@ animating. → [Keyframes & onion skinning](/modules/08-animation/04-onion-skin-
 **Outline**: A border, usually dark, around a sprite or shape to separate it from the background.
 → [Outlines](/modules/02-lines-shapes/04-outlines)
 
+**Overlapping action**: Parts of a body moving at slightly different times instead of all at once. → [Capes, hair & tails](/modules/17-advanced-animation/01-secondary-motion)
+
 ## P
 
 **Palette**: The set of colors available for an image or project. → [Why limited palettes work](/modules/03-color/04-limited-palettes)
+
+**Palette cycling**: Animating by rotating the colors of a palette while the pixels stay in place. → [Palette cycling](/modules/16-living-worlds/02-palette-cycling)
 
 **Palette swap**: Reusing the same sprite with a different set of colors (for enemy variants, teams
 or day and night). → [Building a palette](/modules/03-color/05-building-a-palette)
@@ -195,11 +219,15 @@ darker than the lit side. → [Shadows & reflected light](/modules/04-shading/04
 
 **Saturation**: How intense or grey a color is. → [Hue, saturation & value](/modules/03-color/01-hue-saturation-value)
 
+**Screen shake**: Moving the whole view a few pixels, less each time, to sell a strong impact. → [Screen effects](/modules/18-cinematic-vfx/04-screen-effects)
+
 **Seamless tile**: A tile whose edges match up so it repeats without visible seams.
 → [Seamless tiles](/modules/10-tiles/02-seamless-tiles)
 
 **Sel-out (selective outlining)**: An outline that changes color along its length, darker on the
 shadow side and lighter (or missing) where light hits. → [Sel-out](/modules/05-aa-dithering/02-selective-outlining)
+
+**Shockwave**: A thin, fast-growing ring that shows the pressure of an explosion. → [Big explosions](/modules/18-cinematic-vfx/03-big-explosions)
 
 **Silhouette**: The outer shape of a sprite filled with one color. A good sprite is recognizable from
 its silhouette alone. → [Silhouette & readability](/modules/06-sprites/01-silhouette-readability)
@@ -223,6 +251,8 @@ sword swing. → [Attacks & smears](/modules/09-character-animation/03-attacks-s
 instead of moving the outline. → [Sub-pixel animation](/modules/09-character-animation/04-subpixel-animation)
 
 ## T
+
+**Telegraph**: A clear warning pose before a dangerous attack. → [Bosses](/modules/17-advanced-animation/04-bosses)
 
 **Texture**: The suggested surface quality of a material (rough, smooth, grainy), made with a few
 well-placed clusters rather than noise. → [Texture principles](/modules/07-materials/01-texture-principles)
@@ -252,6 +282,8 @@ objects. → [Perspectives](/modules/12-scenes/01-perspectives)
 
 **Value**: How light or dark a color is, regardless of hue. The main thing that makes art readable.
 → [Value first](/modules/03-color/02-value-first)
+
+**Value comp**: A small plan of a picture in three to five greys that fixes composition before color. → [Planning a big scene](/modules/15-sceneries/01-planning-scenes)
 
 ## W
 

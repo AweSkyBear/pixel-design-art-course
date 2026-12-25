@@ -6,6 +6,8 @@ import PixelPlayer from './components/PixelPlayer.vue'
 import PixelAnim from './components/PixelAnim.vue'
 import PixelEditor from './components/PixelEditor.vue'
 import PaletteSwatch from './components/PaletteSwatch.vue'
+import PixelScene from './components/PixelScene.vue'
+import SceneGallery from './components/SceneGallery.vue'
 import Quiz from './components/Quiz.vue'
 import VideoEmbed from './components/VideoEmbed.vue'
 import LessonMeta from './components/LessonMeta.vue'
@@ -27,6 +29,8 @@ export default {
     app.component('PixelAnim', PixelAnim)
     app.component('PixelEditor', PixelEditor)
     app.component('PaletteSwatch', PaletteSwatch)
+    app.component('PixelScene', PixelScene)
+    app.component('SceneGallery', SceneGallery)
     app.component('Quiz', Quiz)
     app.component('VideoEmbed', VideoEmbed)
     app.component('CourseProgress', CourseProgress)

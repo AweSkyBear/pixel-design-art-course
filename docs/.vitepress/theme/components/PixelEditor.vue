@@ -89,7 +89,7 @@ let linePreview: [number, number][] = []
 
 function fitCell() {
   const avail = Math.min(wrap.value?.clientWidth ?? 512, 560)
-  cell.value = Math.max(4, Math.min(32, Math.floor(avail / Math.max(W, H))))
+  cell.value = Math.max(2, Math.min(32, Math.floor(avail / Math.max(W, H))))
 }
 
 function drawFrame(ctx: CanvasRenderingContext2D, data: Px[], s: number, alpha = 1) {
@@ -113,7 +113,7 @@ function render() {
   cv.height = H * s
   const ctx = cv.getContext('2d')!
   // checkerboard
-  const h = Math.max(2, s / 2)
+  const h = Math.max(4, s / 2)
   for (let y = 0; y < H * s; y += h)
     for (let x = 0; x < W * s; x += h) {
       ctx.fillStyle = (Math.floor(x / h) + Math.floor(y / h)) % 2 ? '#d9d9de' : '#f2f2f5'
@@ -728,6 +728,7 @@ button.primary {
   min-width: 0;
   display: flex;
   justify-content: center;
+  align-items: flex-start;
 }
 .pe-canvas canvas {
   display: block;

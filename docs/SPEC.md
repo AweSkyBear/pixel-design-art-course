@@ -22,6 +22,7 @@ Parent spec: [../SPEC.md](../SPEC.md).
 | `<PixelArt :rows :colors caption verdict />` | Static pixel figure (zoomed + real-size 1× inset). `verdict="good"` / `"bad"` adds ✔ Do / ✘ Avoid. |
 | `<PixelPlayer title :colors :steps />` | **The lesson "video"**: narrated, step-by-step pixel painting that highlights changed pixels. |
 | `<PixelAnim title :colors :frames :fps />` | Looping animation preview with pause, step, FPS slider, onion skin, frame strip. |
+| `<PixelScene scene caption :steps />` | Animated full scene from `.vitepress/scenes/` with layers, palettes, scrubbing; with `:steps` a narrated scene walkthrough. See [scenes/SPEC.md](.vitepress/scenes/SPEC.md). |
 | `<PixelEditor :width :height palette id animate :fps title />` | Practice canvas (labs, exercises). Autosaves; exports PNG / sprite sheet / course text. |
 | `<PaletteSwatch name />` or `<PaletteSwatch title :colors />` | Palette strip with hex codes, click-to-copy, `.hex`/`.gpl` download. |
 | `<VideoEmbed id title author :start />` | Click-to-load YouTube (youtube-nocookie). |
@@ -187,6 +188,13 @@ option index is correct.
   practiced" recap.
 * `SPEC.md` — objectives, per-lesson "must cover" table, lab outline (not published).
 
-## 7. Acceptance
+## 7. Advanced modules (15–19)
 
-`npm run verify:lessons` and `npm run verify:videos` pass; `npm run docs:build` succeeds.
+Learners have finished modules 01–14, so do not re-teach basics; link back to them. Every lesson has at
+least one `<PixelScene>` of its own and explains **how it was made** (layers, timing in ticks, colors) so
+it can be repeated by hand in an editor. Lessons talk about drawing, never about the scene code. The
+walkthrough may be a `<PixelScene :steps>` instead of a `<PixelPlayer>`. Practice canvases go up to 128×72.
+
+## 8. Acceptance
+
+`npm run verify:lessons`, `npm run verify:scenes` and `npm run verify:videos` pass; `npm run docs:build` succeeds.
