@@ -162,8 +162,10 @@ style guide open. Then put old and new side by side.
 
 ## What next
 
-You have finished the course. Some directions from here:
+You have finished Part 1. Some directions from here:
 
+- **Go on to Part 2.** [Grand Sceneries](/modules/15-sceneries/) starts the advanced modules: whole
+  landscapes, living scenes, creatures, bosses and cinematic effects. Peek at the [Gallery](/gallery).
 - **Make the game.** Load your pack into Godot or a canvas, add movement and collisions. Even a
   one-room prototype makes your art come alive, and you will learn what programmers need.
 - **Expand the pack.** Four-direction walks, attack animations with smears, a second biome with a

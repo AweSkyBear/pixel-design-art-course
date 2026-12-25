@@ -11,7 +11,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     link: '/progress',
   },
   ...modules.map((m) => ({
-    text: `${m.id} · ${m.title}`,
+    text: `${m.advanced ? '★ ' : ''}${m.id} · ${m.title}`,
     collapsed: m.id !== '00',
     items: m.lessons.map((l) => ({
       text: l.slug === 'lab' ? `🧪 ${l.title}` : l.title,
@@ -50,6 +50,22 @@ export default defineConfig({
   ],
   markdown: {
     lineNumbers: false,
+    config(md) {
+      // "- [ ] item" → a real checkbox (self-review checklists)
+      md.core.ruler.after('inline', 'task-lists', (state) => {
+        state.tokens.forEach((tok, i) => {
+          const text = tok.children?.[0]
+          if (tok.type !== 'inline' || state.tokens[i - 2]?.type !== 'list_item_open' || !text) return
+          const m = /^\[( |x)\] /.exec(text.content)
+          if (!m) return
+          text.content = text.content.slice(4)
+          const box = new state.Token('html_inline', '', 0)
+          box.content = `<input type="checkbox" class="task"${m[1] === 'x' ? ' checked' : ''}> `
+          tok.children!.unshift(box)
+          state.tokens[i - 2].attrJoin('class', 'task-item')
+        })
+      })
+    },
   },
   themeConfig: {
     courseRepo,
@@ -57,8 +73,9 @@ export default defineConfig({
     nav: [
       { text: 'Start', link: '/start/' },
       { text: 'Modules', link: '/progress' },
+      { text: 'Gallery', link: '/gallery' },
       { text: 'Sketchbook', link: '/sketchbook' },
-      { text: 'Capstone', link: '/modules/14-capstone/' },
+      { text: 'Advanced', link: '/modules/15-sceneries/' },
       { text: 'Reference', link: '/reference/' },
     ],
     sidebar,

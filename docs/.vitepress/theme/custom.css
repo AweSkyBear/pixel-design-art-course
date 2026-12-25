@@ -73,3 +73,13 @@
 .vp-doc table {
   font-size: 14px;
 }
+
+/* "- [ ]" checklists */
+.vp-doc li.task-item {
+  list-style: none;
+  margin-left: -1.25rem;
+}
+.vp-doc input.task {
+  margin-right: 6px;
+  accent-color: var(--vp-c-brand-2);
+}

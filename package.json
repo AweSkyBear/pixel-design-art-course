@@ -8,6 +8,8 @@
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "verify:videos": "node scripts/verify-videos.mjs",
+    "verify:scenes": "node scripts/verify-scenes.mjs",
+    "scene": "node scripts/render-scene.mjs",
     "verify:lessons": "node scripts/verify-lessons.mjs"
   },
   "devDependencies": {

@@ -34,7 +34,7 @@ function onReset() {
         <span class="title">{{ s.module.title }}</span>
         <span v-if="!props.compact" class="sum">{{ s.module.summary }}</span>
         <span class="bar"><span :style="{ width: (s.completed / s.total) * 100 + '%' }" /></span>
-        <span class="count">{{ s.completed }}/{{ s.total }}{{ s.module.lab ? ' · includes lab' : '' }}</span>
+        <span class="count">{{ s.completed }}/{{ s.total }}{{ s.module.lab ? ' · includes lab' : ''}}{{ s.module.advanced ? ' · ★ advanced' : '' }}</span>
       </a>
     </div>
     <button v-if="!props.compact" class="reset" @click="onReset">Reset progress</button>

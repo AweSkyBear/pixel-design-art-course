@@ -112,6 +112,29 @@ More: [Animation principles](/modules/08-animation/02-principles) ·
 [Walk cycle](/modules/09-character-animation/01-walk-cycle) ·
 [Attacks & smears](/modules/09-character-animation/03-attacks-smears)
 
+## Scenes and loops (advanced)
+
+A cycle fits a loop only if it divides it exactly. Useful master loops at 12 fps:
+
+| Master loop | Seconds | Cycles that fit |
+| --- | --- | --- |
+| 96 ticks | 8 | 2, 3, 4, 6, 8, 12, 16, 24, 32, 48 |
+| 144 ticks | 12 | 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 36, 48, 72 |
+| 192 ticks | 16 | 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 |
+| 240 ticks | 20 | 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 24, 30, 40, 48, 60, 80, 120 |
+
+| Rule | In short |
+| --- | --- |
+| Depth | Farther = paler, less contrast, fewer values, slower |
+| Size and speed | Big things move slowly, small things quickly |
+| Followers | Capes, hair and lanterns start 1–3 ticks after what they hang on |
+| Impact | Anticipation long, contact 1–2 ticks, then hold, then recover |
+| Flashes | Never more than three full-screen flashes per second |
+
+→ [Ambient loops](/modules/16-living-worlds/01-ambient-loops) ·
+[Secondary motion](/modules/17-advanced-animation/01-secondary-motion) ·
+[Screen effects](/modules/18-cinematic-vfx/04-screen-effects)
+
 ## Shading checklist
 
 - ☐ **One light source**, decided before you shade, and consistent across all assets.

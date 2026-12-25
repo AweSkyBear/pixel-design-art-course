@@ -1,7 +1,9 @@
 // Checks that every lesson in docs/.vitepress/course.ts exists, every module has a SPEC.md,
 // every lesson contains the required building blocks, and pixel rows are rectangular.
 import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { join, resolve } from 'node:path'
+import { componentData } from './_components.mjs'
 
 const src = readFileSync('docs/.vitepress/course.ts', 'utf8')
 const modules = [...src.matchAll(/id: '(\d\d)',[\s\S]*?base: '([^']+)',[\s\S]*?lessons: \[([\s\S]*?)\n    \]/g)].map(
@@ -35,6 +37,42 @@ function checkRows(file, text) {
   }
 }
 
+const editorIds = new Map()
+/** Attributes parse, every pixel has a color, frames match in size, scenes and layer names exist. */
+async function checkComponents(file, text) {
+  for (const c of componentData(text)) {
+    const bad = (msg) => warn(`${file}:${c.line}: <${c.tag}> ${msg}`)
+    if (c.error) {
+      bad(c.error)
+      continue
+    }
+    if (/\n\s*\n/.test(c.raw)) bad('has a blank line inside the tag')
+    const frames = c.tag === 'PixelArt' ? [c.rows] : c.tag === 'PixelAnim' ? c.frames.map((f) => f.rows ?? f) : c.tag === 'PixelPlayer' ? c.steps.map((s) => s.rows).filter(Boolean) : []
+    const missing = new Set(frames.flat().join('').replace(/[. ]/g, '').split('').filter((ch) => !c.colors[ch]))
+    if (missing.size) bad(`uses characters without a color: ${[...missing].join(' ')}`)
+    if (new Set(frames.map((r) => `${r[0].length}x${r.length}`)).size > 1) bad('has frames of different sizes')
+    if (c.tag === 'PixelEditor') {
+      if (editorIds.has(c.id)) bad(`id "${c.id}" is already used in ${editorIds.get(c.id)}`)
+      editorIds.set(c.id, file)
+    }
+    if (c.tag === 'Quiz') for (const q of c.questions) if (!q.options[q.answer]) bad(`quiz answer out of range: ${q.q}`)
+    if (c.tag === 'PixelScene') {
+      const path = `docs/.vitepress/scenes/${c.scene}.ts`
+      if (!existsSync(path)) {
+        bad(`scene "${c.scene}" does not exist`)
+        continue
+      }
+      const def = (await import(pathToFileURL(resolve(path)).href)).default
+      const names = def.layers.map((l) => l.name)
+      for (const s of c.steps ?? []) {
+        for (const n of s.show ?? []) if (!names.includes(n)) bad(`step shows unknown layer "${n}" (has: ${names.join(', ')})`)
+        if (s.variant && !def.palettes[s.variant]) bad(`unknown palette "${s.variant}"`)
+      }
+      if (c.variant && !def.palettes[c.variant]) bad(`unknown palette "${c.variant}"`)
+    }
+  }
+}
+
 for (const m of modules) {
   const dir = join('docs', m.base)
   if (!existsSync(join(dir, 'SPEC.md'))) warn(`${dir}SPEC.md missing`)
@@ -46,9 +84,11 @@ for (const m of modules) {
     }
     const t = readFileSync(file, 'utf8')
     checkRows(file, t)
-    const isLesson = /^\d\d-/.test(slug) && m.id !== '14'
+    await checkComponents(file, t)
+    const isLesson = /^\d\d-/.test(slug) && m.id !== '14' && m.id !== '19'
     if (isLesson) {
-      if (!t.includes('<PixelPlayer')) warn(`${file}: no <PixelPlayer> walkthrough`)
+      if (!t.includes('<PixelPlayer') && !/<PixelScene[^>]*:steps=/.test(t)) warn(`${file}: no walkthrough (<PixelPlayer> or <PixelScene :steps>)`)
+      if (+m.id >= 15 && !t.includes('<PixelScene')) warn(`${file}: advanced lesson without a <PixelScene>`)
       if (!t.includes('<Quiz')) warn(`${file}: no <Quiz>`)
       if (!/## Key takeaways/i.test(t)) warn(`${file}: no "Key takeaways" section`)
       const words = t.split(/\s+/).length
